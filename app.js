@@ -220,7 +220,9 @@ function renderHeader() {
   $("record").textContent = `${S.wins}–${S.game_no - S.wins - (g && !g.over ? 1 : 0)}`;
   $("shotsLabel").textContent = cap(S.theme.ammos);
   $("l_shots").textContent = `${cap(S.theme.ammos)} per game`;
-  $("l_range").textContent = `${cap(S.theme.weapon)} range (squares)`;
+  $("l_pits").textContent = S.theme.pit_name + "s";
+  $("l_movers").textContent = S.theme.mover_name + "s";
+  $("l_range").textContent =`${cap(S.theme.weapon)} range (squares)`;
   const max = g ? g.max_shots : S.settings.shots, left = g ? g.shots : max;
   $("shots").innerHTML = Array.from({length: max}, (_, i) => `<i class="${i < left ? "" : "used"}"></i>`).join("");
   $("phonetic").checked = S.phonetic;
