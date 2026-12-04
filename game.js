@@ -126,11 +126,14 @@ class Game {
   constructor(o, rng) {
     this.rng = rng;
     Object.assign(this, {
-      cols: o.cols, rows: o.rows, shots: o.shots, range: o.range, wake: o.wake,
+      cols: o.cols, rows: o.rows, shots: o.shots, maxShots: o.shots, range: o.range, wake: o.wake,
       over: false, won: false, result: "",
     });
     if (o.hunter !== undefined) {  // restoring a saved game
       Object.assign(this, o);
+      // Games saved before maxShots existed: the original count is unknown, so show
+      // at least the tries still left.
+      if (o.maxShots === undefined) this.maxShots = o.shots;
       return;
     }
     const needed = 2 + o.pits + o.movers;
@@ -551,7 +554,7 @@ class Net {
       out.game = {
         cols: g.cols, rows: g.rows, hunter: g.label(g.hunter),
         visited: g.visited.map(v => g.label(v)), sensed: this.sensed, trail: this.trail,
-        shots: g.shots, max_shots: this.settings.shots, open: g.openDirs(g.hunter),
+        shots: g.shots, max_shots: Math.max(g.maxShots, g.shots), open: g.openDirs(g.hunter),
         over: g.over, won: g.won,
         hazards: {
           creature: [g.label(g.creature)],
