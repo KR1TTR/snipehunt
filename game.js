@@ -491,11 +491,6 @@ class Net {
     for (const e of g.move(a.move)) this.air(e);
     this._notePosition();
     if (g.over) { this._finishTurn("moved"); return; }
-    if (g.shots <= 0) {
-      this.air(`No ${THEME.ammos} left, so that ends ${this.drawn}'s turn.`);
-      this._finishTurn("moved");
-      return;
-    }
     // Step 2: tell the station what they sense here, then ask about firing.
     this.step = "fire";
     for (const w of g.warnings().length ? g.warnings() : ["Nothing unusual here."]) this.air(w);
