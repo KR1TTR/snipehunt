@@ -28,6 +28,25 @@ concise traffic.
 - **Bag the snipe and the whole net wins.** Each miss uses one of 5 tries and will likely flush the
   snipe to a new hiding spot. The snipe gets away if the hunter steps right on it, or when the
   tries run out.
+- **The owl** carries the hunter off to a random square anywhere in the woods, and the owl stays
+  where it was. If the hunter is dropped into a bog or right on the snipe, the hunt is over.
+- **A flushed snipe** moves to a square next to where it was hiding (75% chance on each miss). If it
+  runs onto the hunter's square, it gets away.
+- **The last try:** a miss with the last try ends the game right away.
+
+### Net control settings
+
+The defaults above can be changed in the game settings. Changes made during a game take effect
+in the next game.
+
+| Setting | Default | Range |
+|---|---|---|
+| Columns × rows | 5 × 4 | 2–10 each |
+| Bogs | 2 | 0–10 |
+| Giant owls | 1 | 0–10 |
+| Tries | 5 | 1–20 |
+| Bag range (squares) | 1 | 1–10 |
+| Chance a miss flushes the snipe | 75% | 0–100% |
 
 ## Running a net (for net control)
 
