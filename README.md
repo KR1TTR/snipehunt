@@ -12,7 +12,8 @@ concise traffic.
 
 - The woods are a small grid: columns A–E and rows 1–4 (or 1–5 on bigger nights). Row 1 is north.
 - The whole net shares **one hunter**. Somewhere in the woods hides **the snipe**, along with two
-  **bogs** and a **giant owl**.
+  **bogs** and a **giant owl**. The snipe and the bogs never start on or next to the hunter, so
+  the first move is never a blind guess.
 - Each round, players are drawn **by lottery**. When your call is drawn:
   1. **Move** the hunter north, south, east or west, or hold position.
   2. Net control reads back what you hear from the new square.

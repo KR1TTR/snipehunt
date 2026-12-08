@@ -138,12 +138,31 @@ class Game {
     }
     const needed = 2 + o.pits + o.movers;
     if (needed > o.cols * o.rows) throw new Error("Too many hazards for this grid size.");
-    const picks = shuffled(rng, [...Array(o.cols * o.rows).keys()]).slice(0, needed);
-    this.hunter = picks[0];
-    this.creature = picks[1];
-    this.pits = picks.slice(2, 2 + o.pits);
-    this.movers = picks.slice(2 + o.pits);
+    this._place(o.pits, o.movers);
     this.visited = [this.hunter];
+  }
+
+  // Hide everything. The snipe and the bogs never start on or next to the hunter, so the
+  // first move can't be a blind loss. The owl can start anywhere but the hunter's square.
+  _place(nPits, nMovers) {
+    const all = [...Array(this.cols * this.rows).keys()];
+    const safeFrom = h => all.filter(i => i !== h && !this.neighbors(h).includes(i));
+    // Only start the hunter where there's room for the snipe and every bog away from it.
+    const starts = all.filter(h => safeFrom(h).length >= 1 + nPits);
+    if (!starts.length) {  // a tiny, crowded grid: fall back to fully random
+      const picks = shuffled(this.rng, all);
+      this.hunter = picks[0];
+      this.creature = picks[1];
+      this.pits = picks.slice(2, 2 + nPits);
+      this.movers = picks.slice(2 + nPits, 2 + nPits + nMovers);
+      return;
+    }
+    this.hunter = choose(this.rng, starts);
+    const safe = shuffled(this.rng, safeFrom(this.hunter));
+    this.creature = safe[0];
+    this.pits = safe.slice(1, 1 + nPits);
+    const taken = [this.hunter, this.creature, ...this.pits];
+    this.movers = shuffled(this.rng, all.filter(i => !taken.includes(i))).slice(0, nMovers);
   }
 
   toJSON() {

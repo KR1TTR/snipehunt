@@ -1,6 +1,6 @@
 // Offline support: keep a copy of the app's files so it opens without internet.
 // Bump VERSION whenever any of these files change, so browsers pick up the update.
-const VERSION = "snipehunt-v6";
+const VERSION = "snipehunt-v7";
 const FILES = ["./", "index.html", "style.css", "game.js", "app.js", "manifest.webmanifest",
                "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
